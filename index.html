@@ -4,36 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seif El-Deen's Portfolio — Home</title>
-    <meta name="description" content="Portfolio of Seif El-Deen (Lorenzo GPE), a game, web, software, and mechatronics developer.">
-    <meta name="theme-color" content="#f3eee3">
+    <meta name="description" content="Portfolio of Seif El-Deen (Lorenzo GPE), a game, web, software, and embedded systems developer.">
+    <meta name="theme-color" content="#0a080b">
     <link rel="canonical" href="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/index.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="preload" as="image" href="images/logo-hero.png" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="images/logo-hero.webp" fetchpriority="high">
     <script>
         (function () {
-            var stored = null;
             try {
-                stored = localStorage.getItem('sed-theme');
-                var legacy = localStorage.getItem('gpe-theme');
-                if (legacy !== null) {
-                    if (stored !== 'dark' && stored !== 'light' && (legacy === 'dark' || legacy === 'light')) {
-                        stored = legacy;
-                        localStorage.setItem('sed-theme', legacy);
-                    }
-                    localStorage.removeItem('gpe-theme');
-                }
+                localStorage.removeItem('sed-theme');
+                localStorage.removeItem('gpe-theme');
             } catch (error) {}
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var theme = (stored === 'dark' || stored === 'light')
-                ? stored
-                : (prefersDark ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
             document.documentElement.classList.add('js');
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#14120e' : '#f3eee3');
             window.setTimeout(function () {
                 if (!window.__motionReady) document.documentElement.classList.remove('js');
             }, 2500);
@@ -44,12 +29,12 @@
     <meta property="og:site_name" content="Seif El-Deen Portfolio">
     <meta property="og:url" content="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/index.html">
     <meta property="og:title" content="Seif El-Deen's Portfolio">
-    <meta property="og:description" content="Portfolio of Seif El-Deen (Lorenzo GPE), a game, web, software, and mechatronics developer.">
+    <meta property="og:description" content="Portfolio of Seif El-Deen (Lorenzo GPE), a game, web, software, and embedded systems developer.">
     <meta property="og:image" content="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/images/logo-square.jpg">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Seif El-Deen's Portfolio">
-    <meta name="twitter:description" content="Portfolio of Seif El-Deen (Lorenzo GPE), a game, web, software, and mechatronics developer.">
+    <meta name="twitter:description" content="Portfolio of Seif El-Deen (Lorenzo GPE), a game, web, software, and embedded systems developer.">
     <meta name="twitter:image" content="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/images/logo-square.jpg">
 
     <script type="application/ld+json">
@@ -60,8 +45,8 @@
       "alternateName": "Lorenzo GPE",
       "url": "https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/",
       "image": "https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/images/logo-square.jpg",
-      "jobTitle": "Game / Web / Software / Mechatronics Developer",
-      "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+      "jobTitle": "Game / Web / Software / Embedded Developer",
+      "address": { "@type": "PostalAddress", "addressLocality": "Dakahlia", "addressCountry": "EG" },
       "sameAs": [
         "https://github.com/LorenzoGPE",
         "https://lorenzo-gpe.itch.io",
@@ -81,61 +66,42 @@
     <div class="Header">
         <a class="Brand" href="index.html" aria-label="Seif El-Deen — Home" aria-current="page">
             <span class="BrandMark">SED</span>
-            <span class="BrandName">Seif El-Deen<small>Game / Web / Software / Mechatronics</small></span>
+            <span class="BrandName">Seif El-Deen<small>Game / Web / Software / Embedded</small></span>
         </a>
         <nav class="HeaderNav" aria-label="Main">
             <a class="HeaderText" href="Projects.html">Projects</a>
             <a class="HeaderText" href="#about">About</a>
             <a class="HeaderText" href="contact.html">Contact</a>
-                <button class="ThemeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-                    <svg class="ThemeIcon ThemeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
-                    </svg>
-                    <svg class="ThemeIcon ThemeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-                    </svg>
-                </button>
         </nav>
     </div>
 </header>
 
 <main id="main">
 
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
         <div class="hero-text">
-            <h1 class="hi">Welcome to <em>Seif El-Deen's</em> Portfolio</h1>
-            <h2 class="subtitle">Turning ideas into games, websites, and software.</h2>
+            <h1 class="hi" id="hero-title">Welcome to <em>Seif El-Deen's</em> Portfolio</h1>
+            <p class="subtitle">Turning ideas into games, websites, and software.</p>
         </div>
         <div class="hero-img">
-            <img src="images/logo-hero.png" alt="Seif El-Deen's logo"
-                 width="480" height="480" fetchpriority="high">
+            <picture>
+                <source srcset="images/logo-hero.webp" type="image/webp">
+                <img src="images/logo-hero.jpg"
+                     alt="Anime-style illustration of Seif El-Deen in a black hoodie under red light"
+                     width="1254" height="1254" fetchpriority="high">
+            </picture>
             <svg class="OrbitBadge" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
                 <defs>
                     <path id="orbitPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
                 </defs>
                 <circle cx="60" cy="60" r="56"></circle>
                 <g class="OrbitRing">
-                    <text><textPath href="#orbitPath">GAME DEV • WEB DEV • MECHATRONICS • SOFTWARE • </textPath></text>
+                    <text><textPath href="#orbitPath">GAME DEV • WEB DEV • EMBEDDED SYSTEMS • SOFTWARE • </textPath></text>
                 </g>
                 <text class="OrbitCenter" x="60" y="69" text-anchor="middle">Seif El-Deen</text>
             </svg>
         </div>
     </section>
-
-    <h2 class="hi">Featured Project</h2>
-    <a class="Card" href="Roboto_Beta.html">
-        <img src="Project_logos/Roboto_Beta/cover.png"
-             alt="Roboto Beta cover art"
-             class="game_img"
-             width="315" height="250" loading="lazy">
-        <h3 class="game_name">Roboto Beta</h3>
-        <p>
-            A 2D pixel-art platformer prototype built in Godot for a four-day
-            challenge around an unpredictable theme.
-        </p>
-    </a>
-    <a class="ContactUs_D" href="Projects.html">See all projects</a>
 
     <div class="Marquee" aria-hidden="true">
         <div class="Marquee-track">
@@ -143,13 +109,13 @@
                     <span>Game Development</span><span class="Sep">✳</span>
                     <span>Web Development</span><span class="Sep">✳</span>
                     <span>Software Engineering</span><span class="Sep">✳</span>
-                    <span>Mechatronics</span><span class="Sep">✳</span>
+                    <span>Embedded Systems</span><span class="Sep">✳</span>
             </div>
             <div class="Marquee-group">
                     <span>Game Development</span><span class="Sep">✳</span>
                     <span>Web Development</span><span class="Sep">✳</span>
                     <span>Software Engineering</span><span class="Sep">✳</span>
-                    <span>Mechatronics</span><span class="Sep">✳</span>
+                    <span>Embedded Systems</span><span class="Sep">✳</span>
             </div>
         </div>
     </div>
@@ -163,72 +129,298 @@
         <h3>Basic Information</h3>
         <p>
             I'm Seif El-Deen, an Egyptian developer working across web, games, software,
-            and mechatronics. I believe skill is proven through work, not age —
+            and embedded systems. I believe skill is proven through work, not age —
             and the projects on my <a href="Projects.html">Projects</a> page are my proof.
             I started programming at 13 and love building projects that are both useful
             and creative.
         </p>
     </div>
 
-    <div class="Card_fe">
-        <h3>Fields and Languages:</h3>
-        <ul class="spaced">
-            <li>
-                Front-end:
-                <ul>
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                </ul>
-            </li>
-            <li>
-                Game development with Godot 4:
-                <ul>
-                    <li>GDScript</li>
-                </ul>
-            </li>
-            <li>
-                Embedded systems development with:
-                <ul>
-                    <li>C++</li>
-                    <li>Python</li>
-                </ul>
-            </li>
-        </ul>
+    <div class="FieldsGrid">
+        <article class="Card_fe FieldCard">
+            <div class="FieldHead">
+                <span class="FieldIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="13" y1="4" x2="11" y2="20"></line></svg>
+                </span>
+                <p class="FieldKicker">01 / Field</p>
+            </div>
+            <h3 class="FieldTitle">Front-End</h3>
+            <div class="FieldGauge">
+                <svg class="Ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ringGrad90" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent-bright)"/>
+                            <stop offset="100%" stop-color="var(--accent-deep)"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="RingTrack" cx="60" cy="60" r="52"/>
+                    <circle class="RingTicks" cx="60" cy="60" r="52"/>
+                    <circle class="RingFill p-90" cx="60" cy="60" r="52" stroke="url(#ringGrad90)"/>
+                </svg>
+                <div class="RingCenter">
+                    <span class="RingValue" data-count="90">90<small>%</small></span>
+                    <span class="RingLabel">Proficiency</span>
+                </div>
+            </div>
+            <ul class="Tags FieldTags" aria-label="Front-end technologies">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </article>
+
+        <article class="Card_fe FieldCard">
+            <div class="FieldHead">
+                <span class="FieldIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"></circle><circle cx="18.5" cy="13" r="1" fill="currentColor" stroke="none"></circle></svg>
+                </span>
+                <p class="FieldKicker">02 / Field</p>
+            </div>
+            <h3 class="FieldTitle">Game Development</h3>
+            <div class="FieldGauge">
+                <svg class="Ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ringGrad70" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent-bright)"/>
+                            <stop offset="100%" stop-color="var(--accent-deep)"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="RingTrack" cx="60" cy="60" r="52"/>
+                    <circle class="RingTicks" cx="60" cy="60" r="52"/>
+                    <circle class="RingFill p-70" cx="60" cy="60" r="52" stroke="url(#ringGrad70)"/>
+                </svg>
+                <div class="RingCenter">
+                    <span class="RingValue" data-count="70">70<small>%</small></span>
+                    <span class="RingLabel">Proficiency</span>
+                </div>
+            </div>
+            <ul class="Tags FieldTags" aria-label="Game development tools">
+                <li>Godot 4</li>
+                <li>GDScript</li>
+            </ul>
+        </article>
+
+        <article class="Card_fe FieldCard">
+            <div class="FieldHead">
+                <span class="FieldIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                </span>
+                <p class="FieldKicker">03 / Field</p>
+            </div>
+            <h3 class="FieldTitle">Embedded Systems</h3>
+            <div class="FieldGauge">
+                <svg class="Ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ringGrad15" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent-bright)"/>
+                            <stop offset="100%" stop-color="var(--accent-deep)"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="RingTrack" cx="60" cy="60" r="52"/>
+                    <circle class="RingTicks" cx="60" cy="60" r="52"/>
+                    <circle class="RingFill p-15" cx="60" cy="60" r="52" stroke="url(#ringGrad15)"/>
+                </svg>
+                <div class="RingCenter">
+                    <span class="RingValue" data-count="15">15<small>%</small></span>
+                    <span class="RingLabel">Proficiency</span>
+                </div>
+            </div>
+            <ul class="Tags FieldTags" aria-label="Embedded systems languages">
+                <li>C++</li>
+                <li>Python</li>
+            </ul>
+        </article>
     </div>
 
-    <div class="Card_fe">
-        <h3>Other Skills:</h3>
-        <ul class="spaced">
-            <li>
-                I use a range of AI models to help me:
-                <ul>
-                    <li>Work faster.</li>
-                    <li>Automate repetitive tasks.</li>
-                    <li>Spend more time reviewing and experimenting.</li>
-                    <li>Learn new skills faster.</li>
-                </ul>
-            </li>
-            <li>
-                Leadership:
-                <ul>
-                    <li>Team management</li>
-                    <li>Communication</li>
-                    <li>Project planning</li>
-                </ul>
-            </li>
-        </ul>
+    <div class="Card_fe LangCard">
+        <div class="LangHead">
+            <h3>Languages</h3>
+            <p class="LangSub">How I communicate</p>
+        </div>
+        <div class="LangGrid">
+            <div class="LangItem">
+                <div class="LangMeta">
+                    <span class="LangName">Arabic</span>
+                    <span class="LangLevel">Native</span>
+                </div>
+                <div class="LangBar" aria-hidden="true"><span class="LangFill lv-native"></span></div>
+            </div>
+            <div class="LangItem">
+                <div class="LangMeta">
+                    <span class="LangName">English</span>
+                    <span class="LangLevel">Fluent</span>
+                </div>
+                <div class="LangBar" aria-hidden="true"><span class="LangFill lv-fluent"></span></div>
+            </div>
+            <div class="LangItem">
+                <div class="LangMeta">
+                    <span class="LangName">German</span>
+                    <span class="LangLevel">A1</span>
+                </div>
+                <div class="LangBar" aria-hidden="true"><span class="LangFill lv-a1"></span></div>
+            </div>
+        </div>
     </div>
 
-    <h2 class="hi">Timeline</h2>
-    <section class="TimelineSection">
+    <div class="FieldsGrid FieldsGrid--2">
+        <article class="Card_fe FieldCard SkillCard">
+            <div class="FieldHead">
+                <span class="FieldIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.9 4.3L18 8l-4.1 1.7L12 14l-1.9-4.3L6 8l4.1-1.7L12 2z"></path><path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1L16 18l2.1-.9.9-2.1z"></path><path d="M4.5 14l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6L2.2 16.3l1.6-.7.7-1.6z"></path></svg>
+                </span>
+                <p class="FieldKicker">01 / Skill</p>
+            </div>
+            <h3 class="FieldTitle">AI-Powered Workflow</h3>
+            <div class="SkillBars" aria-label="AI workflow capabilities">
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Work faster</span><span class="SkillBarVal">01</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-1"></span></div>
+                </div>
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Automate repetitive tasks</span><span class="SkillBarVal">02</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-2"></span></div>
+                </div>
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Review &amp; experiment more</span><span class="SkillBarVal">03</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-3"></span></div>
+                </div>
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Learn new skills faster</span><span class="SkillBarVal">04</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-4"></span></div>
+                </div>
+            </div>
+            <ul class="Tags FieldTags" aria-label="AI workflow tools">
+                <li>AI Models</li>
+                <li>Automation</li>
+                <li>Rapid Learning</li>
+            </ul>
+        </article>
+
+        <article class="Card_fe FieldCard SkillCard">
+            <div class="FieldHead">
+                <span class="FieldIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+                <p class="FieldKicker">02 / Skill</p>
+            </div>
+            <h3 class="FieldTitle">Leadership</h3>
+            <div class="SkillBars" aria-label="Leadership capabilities">
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Team management</span><span class="SkillBarVal">01</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-5"></span></div>
+                </div>
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Communication</span><span class="SkillBarVal">02</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-6"></span></div>
+                </div>
+                <div class="SkillBarRow">
+                    <div class="SkillBarMeta"><span class="SkillBarName">Project planning</span><span class="SkillBarVal">03</span></div>
+                    <div class="SkillBarTrack" aria-hidden="true"><span class="SkillBarFill sb-7"></span></div>
+                </div>
+            </div>
+            <ul class="Tags FieldTags" aria-label="Leadership strengths">
+                <li>Team</li>
+                <li>Communication</li>
+                <li>Planning</li>
+            </ul>
+        </article>
+    </div>
+
+    <h2 class="hi" id="timeline">Timeline</h2>
+    <p>
+        Five years of learning by building — from a first line of code at 13 to
+        embedded systems.
+    </p>
+    <section class="TimelineSection" aria-label="Timeline">
         <ol class="Timeline">
-            <li><strong>2021</strong>Started programming</li>
-            <li><strong>2023</strong>First game prototype</li>
-            <li><strong>2024</strong>First client website</li>
-            <li><strong>2025</strong>Roboto Beta 1</li>
-            <li><strong>2026</strong>Began mechatronics + Roboto Beta 2</li>
+            <li class="TimelineItem">
+                <div class="TimelineYearCol">
+                    <span class="TimelineYear">2021</span>
+                    <span class="TimelineIndex">01</span>
+                </div>
+                <div class="TimelineBody">
+                    <p class="TimelineKicker">The start</p>
+                    <h3 class="TimelineTitle">Started programming</h3>
+                    <div class="TimelineMeta">
+                        <span class="TimelineTag">At 13</span>
+                    </div>
+                </div>
+            </li>
+            <li class="TimelineItem">
+                <div class="TimelineYearCol">
+                    <span class="TimelineYear">2023</span>
+                    <span class="TimelineIndex">02</span>
+                </div>
+                <div class="TimelineBody">
+                    <p class="TimelineKicker">First build</p>
+                    <h3 class="TimelineTitle">First game prototype</h3>
+                    <div class="TimelineMeta">
+                        <span class="TimelineTag">Games</span>
+                    </div>
+                </div>
+            </li>
+            <li class="TimelineItem">
+                <div class="TimelineYearCol">
+                    <span class="TimelineYear">2024</span>
+                    <span class="TimelineIndex">03</span>
+                </div>
+                <div class="TimelineBody">
+                    <p class="TimelineKicker">Client work</p>
+                    <h3 class="TimelineTitle">First client website</h3>
+                    <div class="TimelineMeta">
+                        <span class="TimelineTag">Web</span>
+                    </div>
+                </div>
+            </li>
+            <li class="TimelineItem">
+                <div class="TimelineYearCol">
+                    <span class="TimelineYear">2025</span>
+                    <span class="TimelineIndex">04</span>
+                </div>
+                <div class="TimelineBody">
+                    <p class="TimelineKicker">Release</p>
+                    <h3 class="TimelineTitle">Roboto Beta 1</h3>
+                    <div class="TimelineMeta">
+                        <span class="TimelineTag">2D</span>
+                        <span class="TimelineTag">Pixel Art</span>
+                        <span class="TimelineTag">Prototype</span>
+                    </div>
+                </div>
+            </li>
+            <li class="TimelineItem is-current">
+                <div class="TimelineYearCol">
+                    <span class="TimelineYear">2026</span>
+                    <span class="TimelineIndex">05</span>
+                </div>
+                <div class="TimelineBody">
+                    <p class="TimelineKicker">Now</p>
+                    <h3 class="TimelineTitle">Began learning embedded systems</h3>
+                    <div class="TimelineMeta">
+                        <span class="TimelineTag">Embedded Systems</span>
+                    </div>
+                </div>
+            </li>
         </ol>
+    </section>
+
+    <h2 class="hi" id="projects">Projects</h2>
+    <p>
+        Games, websites, and software I've built — each one shipped, in progress,
+        or made to learn something new.
+    </p>
+    <a class="ContactUs_D" href="Projects.html">See all projects</a>
+
+    <h2 class="hi" id="contact">Get in Touch</h2>
+    <p>
+        Available for freelance web and game work. Fastest reply on Discord or
+        Email.
+    </p>
+    <section class="ContactPanel" aria-label="Contact details">
+        <p class="ContactPanelLabel">Email</p>
+        <p class="email">
+            <a href="mailto:seifeldeen819@gmail.com">seifeldeen819@gmail.com</a>
+        </p>
+        <a class="ContactUs_D" href="contact.html">All contact options</a>
     </section>
 </main>
 

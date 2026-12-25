@@ -1,76 +1,68 @@
-👋 Hi, I'm Seif El-Deen!
+# Seif El-Deen — Portfolio
 
-Game Developer • Web Developer • Software Developer • Mechatronics Enthusiast
+Dark-only static portfolio site for Seif El-Deen (game, web, software and embedded systems work).
+Plain HTML, CSS and JavaScript — no frameworks, no build step.
 
-Welcome to my personal portfolio repository!
+## Pages
 
-I'm an Egyptian developer passionate about turning ideas into real, functional projects. I enjoy exploring different areas of technology, experimenting with new tools, and building things that combine creativity with engineering.
+| File | Purpose |
+| --- | --- |
+| `index.html` | Home: hero, about, timeline, projects, contact |
+| `Projects.html` | All real projects: games, websites, and software, with tags |
+| `Roboto_Beta.html` | Roboto Beta project page |
+| `In_The_Wrong_Place_And_Time.html` | In the Wrong Place and Time project page |
+| `Elmahankar.html` | El Mahankar project page |
+| `Store_Manager.html` | Store Manager project page (lightweight POS & inventory learning demo) |
+| `contact.html` | Contact details and social links |
+| `404.html` | Not-found page |
 
-🌐 Live Portfolio: "Visit My Portfolio" (https://seifeldeenelmahankar.github.io/Seif-El-Deen-s-Protofolio/)
+## Local preview
 
----
+Open `index.html` directly, or serve the folder:
 
-🚀 About This Portfolio
+```bash
+python3 -m http.server 8000
+```
 
-This portfolio is a collection of my work, experiments, and development journey.
+Then visit <http://localhost:8000/>.
 
-It showcases projects across multiple fields, including:
+## Structure
 
-- 🎮 Game Development — Building games and prototypes using Godot.
-- 🌐 Web Development — Creating websites and interactive web experiences.
-- 💻 Software Development — Developing useful applications, tools, and utilities.
-- ⚙️ Mechatronics — Exploring the connection between software and hardware.
+```
+.
+├── index.html, contact.html, ...   # pages
+├── style.css                       # single stylesheet (dark palette only)
+├── site.js                         # reveal, scroll progress, header, hero parallax, timeline rail
+├── images/                         # hero art (webp/jpg/png), avatar, favicon
+├── Project_logos/                  # project covers and screenshots
+├── robots.txt
+└── sitemap.xml
+```
 
-My goal is to keep learning, experimenting, and turning ideas into working products.
+## Notes
 
----
+- The site is dark only: near-black paper, warm off-white ink, and a logo-red accent
+  (`#f22a34` / `#ff4850`) sampled from the hero art. There is no theme toggle and no
+  light theme; the old `sed-theme` and `gpe-theme` keys are removed on load.
+- `index.html` follows the section order: hero → about → timeline → projects →
+  contact. Motion is progressive: staged hero entrance, staggered scroll reveals,
+  a scroll-linked timeline rail, gentle hero parallax/tilt, and header hide-on-scroll,
+  all disabled under `prefers-reduced-motion`.
+- The hero uses the new character art (`images/logo-hero.webp`, `.jpg`, and `.png`
+  fallback); `images/logo-square.jpg` and `images/favicon.png` use the same art.
+- `Store_Manager.html` follows the Store Manager README (features, tech stack,
+  disclaimer, MIT, live demo, repository, latest release links). Its screenshots in
+  `Project_logos/Store_Manager/` were captured from the live demo in dark mode.
+- `Projects.html` lists only real, shipped or in-progress projects (placeholder
+  experiment cards were removed).
+- Responsive image variants (`-800`, `-1200`) are referenced with `srcset`.
+- SEO/meta URLs point to
+  `https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/`.
+  Update the canonical/OG URLs if the site moves to another domain.
 
-🧩 Project Development Categories
+## Deploying with GitHub Pages
 
-I use three categories to describe how my projects are developed, providing transparency about the role of AI and my own work.
-
-Category| Description
-🧑‍💻 Human Coded| Built entirely by me, with little to no AI assistance.
-⚡ Hypered| A hybrid approach combining my own development with AI assistance.
-🤖 Vibe Coded| Developed with AI-powered coding tools under my direction, supervision, and review.
-
-AI is a tool in my workflow, not a replacement for understanding, decision-making, or taking responsibility for the final result.
-
----
-
-🛠️ Technologies & Tools
-
-Languages:
-
-- HTML, CSS, JavaScript
-- C++, Python
-- GDScript
-
-Tools & Platforms:
-
-- Godot Engine
-- Git & GitHub
-- AI-powered development tools
-
----
-
-🎯 My Philosophy
-
-«Skills are proven through what you build, not just what you know.»
-
-I believe the best way to learn technology is to experiment, build real projects, make mistakes, and improve through experience.
-
----
-
-📬 Contact & Links
-
-- 🌐 Portfolio: "seifeldeenelmahankar.github.io" (https://seifeldeenelmahankar.github.io/Seif-El-Deen-s-Protofolio/)
-- 💻 GitHub: "@seifeldeenelmahankar" (https://github.com/seifeldeenelmahankar)
-
----
-
-<p align="center">
-  <b>Built with curiosity, creativity, and a lot of debugging. ☕</b>
-  <br>
-  © 2026 Seif El-Deen. All rights reserved.
-</p>
+1. Push the repository to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch `main` and folder `/ (root)`, then save.

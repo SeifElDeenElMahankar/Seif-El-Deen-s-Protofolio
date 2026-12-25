@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seif El-Deen's Portfolio — Store Manager</title>
+    <meta name="description" content="Store Manager — a lightweight, offline point-of-sale and inventory management system built with Vanilla JavaScript.">
+    <meta name="theme-color" content="#0a080b">
+    <link rel="canonical" href="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/Store_Manager.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script>
+        (function () {
+            try {
+                localStorage.removeItem('sed-theme');
+                localStorage.removeItem('gpe-theme');
+            } catch (error) {}
+            document.documentElement.classList.add('js');
+            window.setTimeout(function () {
+                if (!window.__motionReady) document.documentElement.classList.remove('js');
+            }, 2500);
+        })();
+    </script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Seif El-Deen Portfolio">
+    <meta property="og:url" content="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/Store_Manager.html">
+    <meta property="og:title" content="Seif El-Deen's Portfolio — Store Manager">
+    <meta property="og:description" content="Store Manager — a lightweight, offline point-of-sale and inventory management system built with Vanilla JavaScript.">
+    <meta property="og:image" content="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/Project_logos/Store_Manager/dashboard.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Seif El-Deen's Portfolio — Store Manager">
+    <meta name="twitter:description" content="Store Manager — a lightweight, offline point-of-sale and inventory management system built with Vanilla JavaScript.">
+    <meta name="twitter:image" content="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/Project_logos/Store_Manager/dashboard.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+    <a class="SkipLink" href="#main">Skip to content</a>
+    <header class="SiteHeader">
+        <div class="Header">
+            <a class="Brand" href="index.html" aria-label="Seif El-Deen — Home">
+                <span class="BrandMark">SED</span>
+                <span class="BrandName">Seif El-Deen<small>Game / Web / Software / Embedded</small></span>
+            </a>
+            <nav class="HeaderNav" aria-label="Main">
+                <a class="HeaderText" href="Projects.html">Projects</a>
+                <a class="HeaderText" href="index.html#about">About</a>
+                <a class="HeaderText" href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <h1 class="hi">Store Manager</h1>
+        <p class="project-title-ar" lang="ar" dir="rtl">نظام نقاط البيع والمخزون</p>
+        <p>
+            A lightweight POS (Point-of-Sale) and inventory management system built
+            for small grocery stores, tutoring centers, and small shops — anyone
+            who needs to track sales, inventory, and customer credit without the
+            complexity of bloated enterprise systems.
+        </p>
+        <p>
+            Built entirely with Vanilla JavaScript — no frameworks, no build tools,
+            no dependencies. Just open it and go. The complete system runs in your
+            browser, fully offline: no server, no login, no tracking.
+        </p>
+        <hr>
+        <h3>Basic Information</h3>
+        <ul class="meta">
+            <li>Type: Software</li>
+            <li>Field: POS &amp; Inventory</li>
+            <li>Tech: Vanilla JavaScript · Chart.js · jsPDF · html2canvas</li>
+            <li>Storage: localStorage (on-device)</li>
+            <li>Desktop: Electron (EXE / AppImage)</li>
+            <li>License: MIT</li>
+            <li>Status: Learning demo (version 1.0.0)</li>
+        </ul>
+        <hr>
+        <h3>Features</h3>
+        <ul class="spaced">
+            <li>
+                <strong>Point of Sale</strong> — multi-item invoices, retail and
+                wholesale pricing per product, cash and credit sales with customer
+                linking, discounts (percentage or fixed amount), automatic low-stock
+                warnings, and full or partial returns with automatic stock restoration.
+            </li>
+            <li>
+                <strong>Inventory</strong> — inline-editable table for quantity,
+                purchase price, retail price, and wholesale price; purchase/restock
+                tracking with weighted-average cost updates; a hand-rolled Code128B
+                barcode generator (no external libraries); and CSV export.
+            </li>
+            <li>
+                <strong>Accounting</strong> — operating expenses (rent, utilities,
+                wages, etc.), credit/debts tracking with payment collection, a daily
+                closing (Z-Report) with cash reconciliation, and real net profit
+                (revenue − cost − expenses).
+            </li>
+            <li>
+                <strong>Dashboard</strong> — KPIs for net profit, actual cash,
+                revenue, expenses, debts, and inventory value; local Chart.js charts
+                for last 7 days revenue and top-selling products; day / week / month
+                / year filters; per-product feasibility analysis; and smart insights
+                for low stock, dead stock, and recent transactions.
+            </li>
+            <li>
+                <strong>Customer Management</strong> — a customer database with phone
+                numbers, total unpaid debts per customer, and one-click WhatsApp
+                reminders.
+            </li>
+            <li>
+                <strong>Language &amp; UX</strong> — full Arabic / English with
+                instant switching (RTL ↔ LTR), dark mode, global quick search
+                (Ctrl+K), keyboard shortcuts (F2, Enter, Esc), toast notifications
+                instead of alert(), and an installable offline PWA.
+            </li>
+            <li>
+                <strong>Printing &amp; Reports</strong> — 80mm thermal receipts in
+                real cash-register format, PDF export for thermal receipts, A4
+                reports (dashboard and sales log with date range), and barcode label
+                printing (thermal or A4).
+            </li>
+            <li>
+                <strong>Security</strong> — a 4–6 digit PIN lock and JSON
+                backup/restore with full validation.
+            </li>
+            <li>
+                <strong>Activity Log</strong> — an audit log for every action (sale,
+                delete, edit, etc.) with filtering by event type and full-text search.
+            </li>
+        </ul>
+        <hr>
+        <h3>Tech Stack</h3>
+        <ul class="meta">
+            <li>Frontend: Vanilla HTML / CSS / JS (no frameworks)</li>
+            <li>Storage: localStorage — all data stays on your device</li>
+            <li>Charts: Chart.js 4.4.7 (local, no CDN)</li>
+            <li>PDF: jsPDF + html2canvas (local)</li>
+            <li>Fonts: IBM Plex Sans Arabic + JetBrains Mono (local)</li>
+            <li>PWA: Service Worker + manifest</li>
+            <li>Desktop: Electron (EXE / AppImage)</li>
+        </ul>
+        <p>No internet · No server · No login · No tracking</p>
+        <hr>
+        <h3>Screenshots</h3>
+        <div class="masonry">
+            <img src="Project_logos/Store_Manager/dashboard.png"
+                 class="like_card" alt="Store Manager dashboard in dark mode"
+                 width="1440" height="900" loading="lazy">
+            <img src="Project_logos/Store_Manager/sale-screen.png"
+                 class="like_card" alt="Store Manager point-of-sale screen in dark mode"
+                 width="1440" height="900" loading="lazy">
+            <img src="Project_logos/Store_Manager/inventory.png"
+                 class="like_card" alt="Store Manager inventory table in dark mode"
+                 width="1440" height="900" loading="lazy">
+        </div>
+        <hr>
+        <h3>Try Store Manager</h3>
+        <a class="ContactUs_D" href="https://seifeldeenelmahankar.github.io/Store-Manager/"
+           target="_blank" rel="noopener noreferrer">
+            Live Demo
+        </a>
+        <a class="ContactUs_D" href="https://github.com/SeifElDeenElMahankar/Store-Manager"
+           target="_blank" rel="noopener noreferrer">
+            GitHub Repository
+        </a>
+        <a class="ContactUs_D" href="https://github.com/SeifElDeenElMahankar/Store-Manager/releases/latest"
+           target="_blank" rel="noopener noreferrer">
+            Download Latest Release
+        </a>
+        <hr>
+        <h3>Disclaimer</h3>
+        <p>
+            This is a learning demo project — an educational experiment, not a
+            production-ready product. It may contain bugs, and data lives only in
+            localStorage on your device: clearing browser data wipes everything, so
+            always export backups. The PIN is stored as plain text (a simple
+            anti-tamper lock, not real security), and the app is designed for one
+            device and one person, with no multi-user or multi-device sync.
+        </p>
+        <hr>
+        <h3>More Projects</h3>
+        <a class="ContactUs_D" href="Projects.html">Back to Projects</a>
+    </main>
+    <footer>
+        <div class="Footer">
+            <p class="FooterText">&copy; 2026 Seif El-Deen</p>
+            <nav class="FooterLinks" aria-label="More pages">
+                <a href="Projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

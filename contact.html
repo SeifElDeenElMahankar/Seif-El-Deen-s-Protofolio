@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seif El-Deen's Portfolio — Contact</title>
     <meta name="description" content="Contact Seif El-Deen for web development, game development, or freelance work. Reach out via Discord, Email, or social links.">
-    <meta name="theme-color" content="#f3eee3">
+    <meta name="theme-color" content="#0a080b">
     <link rel="canonical" href="https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/contact.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,26 +13,11 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <script>
         (function () {
-            var stored = null;
             try {
-                stored = localStorage.getItem('sed-theme');
-                var legacy = localStorage.getItem('gpe-theme');
-                if (legacy !== null) {
-                    if (stored !== 'dark' && stored !== 'light' && (legacy === 'dark' || legacy === 'light')) {
-                        stored = legacy;
-                        localStorage.setItem('sed-theme', legacy);
-                    }
-                    localStorage.removeItem('gpe-theme');
-                }
+                localStorage.removeItem('sed-theme');
+                localStorage.removeItem('gpe-theme');
             } catch (error) {}
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var theme = (stored === 'dark' || stored === 'light')
-                ? stored
-                : (prefersDark ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
             document.documentElement.classList.add('js');
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#14120e' : '#f3eee3');
             window.setTimeout(function () {
                 if (!window.__motionReady) document.documentElement.classList.remove('js');
             }, 2500);
@@ -60,21 +45,12 @@
         <div class="Header">
             <a class="Brand" href="index.html" aria-label="Seif El-Deen — Home">
                 <span class="BrandMark">SED</span>
-                <span class="BrandName">Seif El-Deen<small>Game / Web / Software / Mechatronics</small></span>
+                <span class="BrandName">Seif El-Deen<small>Game / Web / Software / Embedded</small></span>
             </a>
             <nav class="HeaderNav" aria-label="Main">
                 <a class="HeaderText" href="Projects.html">Projects</a>
                 <a class="HeaderText" href="index.html#about">About</a>
                 <a class="HeaderText" href="contact.html" aria-current="page">Contact</a>
-                <button class="ThemeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-                    <svg class="ThemeIcon ThemeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
-                    </svg>
-                    <svg class="ThemeIcon ThemeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-                    </svg>
-                </button>
             </nav>
         </div>
     </header>
@@ -83,36 +59,81 @@
         <p>
             Available for freelance web and game work. Fastest reply on Discord or Email.
         </p>
-        <hr>
-        <h2>Direct Contact</h2>
-        <a class="ContactUs_D" href="https://discord.com/users/1278022378021978195" target="_blank" rel="noopener noreferrer">
-            Message me on Discord
-        </a>
-        <a class="ContactUs_D" href="mailto:seifeldeen819@gmail.com">
-            Send an Email
-        </a>
-        <hr>
-        <h2>Socials &amp; Portfolios</h2>
-        <a class="ContactUs_D" href="https://github.com/LorenzoGPE" target="_blank" rel="noopener noreferrer">
-            GitHub — LorenzoGPE
-        </a>
-        <a class="ContactUs_D" href="https://lorenzo-gpe.itch.io" target="_blank" rel="noopener noreferrer">
-            itch.io — Lorenzo GPE
-        </a>
-        <a class="ContactUs_D" href="https://www.youtube.com/@Seif_El_Deen" target="_blank" rel="noopener noreferrer">
-            YouTube — Seif El-Deen
-        </a>
-        <p>
-            Gaming content is currently on hold while I focus on building
-            <strong>Roboto Beta 2</strong>. New devlogs and gameplay coming soon!
-        </p>
-        <hr>
-        <h2>Email Address</h2>
-        <p class="email">
-            <a href="mailto:seifeldeen819@gmail.com">seifeldeen819@gmail.com</a>
-        </p>
-        <hr>
-        <p>Thank you for visiting and reaching out.</p>
+
+        <h2 class="hi">Direct</h2>
+        <section class="ContactGrid" aria-label="Direct contact options">
+            <a class="ContactCard ContactCard--primary" href="https://discord.com/users/1278022378021978195" target="_blank" rel="noopener noreferrer">
+                <div class="ContactCardTop">
+                    <span class="ContactIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </span>
+                    <p class="ContactKicker">Fastest</p>
+                </div>
+                <h3 class="ContactCardTitle">Discord</h3>
+                <p class="ContactCardDesc">Message me directly for quick back-and-forth.</p>
+                <span class="ContactAction">Open Discord <span aria-hidden="true">↗</span></span>
+            </a>
+
+            <a class="ContactCard ContactCard--primary" href="mailto:seifeldeen819@gmail.com">
+                <div class="ContactCardTop">
+                    <span class="ContactIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none" stroke="none"></path><path d="M22 6l-10 7L2 6"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                    </span>
+                    <p class="ContactKicker">Email</p>
+                </div>
+                <h3 class="ContactCardTitle">Email</h3>
+                <p class="ContactCardDesc">Best for project details, offers, and attachments.</p>
+                <span class="ContactAction">Send an Email <span aria-hidden="true">↗</span></span>
+            </a>
+        </section>
+
+        <h2 class="hi">Elsewhere</h2>
+        <section class="ContactGrid ContactGrid--3" aria-label="Social and portfolio links">
+            <a class="ContactCard" href="https://github.com/LorenzoGPE" target="_blank" rel="noopener noreferrer">
+                <div class="ContactCardTop">
+                    <span class="ContactIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </span>
+                    <p class="ContactKicker">Code</p>
+                </div>
+                <h3 class="ContactCardTitle">GitHub</h3>
+                <p class="ContactCardDesc">Projects, source code, and experiments.</p>
+                <span class="ContactAction">LorenzoGPE <span aria-hidden="true">↗</span></span>
+            </a>
+
+            <a class="ContactCard" href="https://lorenzo-gpe.itch.io" target="_blank" rel="noopener noreferrer">
+                <div class="ContactCardTop">
+                    <span class="ContactIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"></circle><circle cx="18.5" cy="13" r="1" fill="currentColor" stroke="none"></circle></svg>
+                    </span>
+                    <p class="ContactKicker">Games</p>
+                </div>
+                <h3 class="ContactCardTitle">itch.io</h3>
+                <p class="ContactCardDesc">Playable builds and game prototypes.</p>
+                <span class="ContactAction">Lorenzo GPE <span aria-hidden="true">↗</span></span>
+            </a>
+
+            <a class="ContactCard" href="https://www.youtube.com/@Seif_El_Deen" target="_blank" rel="noopener noreferrer">
+                <div class="ContactCardTop">
+                    <span class="ContactIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"></polygon></svg>
+                    </span>
+                    <p class="ContactKicker">Video</p>
+                </div>
+                <h3 class="ContactCardTitle">YouTube</h3>
+                <p class="ContactCardDesc">Devlogs and gameplay coming soon.</p>
+                <span class="ContactAction">Seif El-Deen <span aria-hidden="true">↗</span></span>
+            </a>
+        </section>
+
+        <p class="ContactNote">Gaming content is currently on hold while I focus on my current projects. New devlogs and gameplay coming soon!</p>
+
+        <div class="Card_fe ContactEmailCard">
+            <p class="ContactKicker">Direct email address</p>
+            <p class="email ContactEmailBig">
+                <a href="mailto:seifeldeen819@gmail.com">seifeldeen819@gmail.com</a>
+            </p>
+        </div>
     </main>
     <footer>
         <div class="Footer">
