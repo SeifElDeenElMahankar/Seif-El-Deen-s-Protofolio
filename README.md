@@ -57,7 +57,7 @@ Then visit <http://localhost:8000/>.
   experiment cards were removed).
 - Responsive image variants (`-800`, `-1200`) are referenced with `srcset`.
 - SEO/meta URLs point to
-  `https://lorenzogpe.github.io/Seif-El-Deen-s-Protofolio/`.
+  `https://seifeldeenelmahankar.github.io/Seif-El-Deen-s-Protofolio/`.
   Update the canonical/OG URLs if the site moves to another domain.
 
 ## Deploying with GitHub Pages

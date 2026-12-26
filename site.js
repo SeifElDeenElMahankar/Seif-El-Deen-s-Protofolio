@@ -76,7 +76,6 @@
         document.body.appendChild(bar);
 
         var heroImg = document.querySelector(".hero-img");
-        var timeline = document.querySelector(".TimelineSection");
         var maxScroll = 1;
         var queued = false;
         var lastY = window.scrollY || doc.scrollTop || 0;
@@ -90,7 +89,6 @@
             queued = false;
 
             var y = window.scrollY || doc.scrollTop || 0;
-            var vh = window.innerHeight || doc.clientHeight;
 
             bar.style.transform = "scaleX(" + clamp(y / maxScroll, 0, 1).toFixed(4) + ")";
 
@@ -108,19 +106,6 @@
 
             if (heroImg && !reduced) {
                 heroImg.style.setProperty("--parallax-y", Math.min(44, y * 0.055).toFixed(2) + "px");
-            }
-
-            if (timeline) {
-                if (reduced) {
-                    timeline.style.removeProperty("--tl-progress");
-                } else {
-                    var rect = timeline.getBoundingClientRect();
-                    var startLine = vh * 0.8;
-                    var endLine = vh * 0.32;
-                    var span = rect.height + (startLine - endLine);
-                    var progress = span > 0 ? clamp((startLine - rect.top) / span, 0, 1) : 0;
-                    timeline.style.setProperty("--tl-progress", progress.toFixed(4));
-                }
             }
 
             lastY = y;

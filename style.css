@@ -381,7 +381,7 @@ hr {
 }
 
 .hero-text::before {
-    content: "DAKAHLIA, EGYPT — SELF-TAUGHT SINCE 13";
+    content: "DAKAHLIA, EGYPT — SELF-TAUGHT SINCE 2021";
     display: block;
     margin-bottom: 26px;
     font-family: var(--mono);
@@ -489,8 +489,8 @@ hr {
 /* orbit badge */
 .OrbitBadge {
     position: absolute;
-    left: -30px;
-    bottom: -30px;
+    right: -34px;
+    bottom: 22px;
     width: 118px;
     height: 118px;
     overflow: visible;
@@ -1009,7 +1009,7 @@ main > ul.meta li::before {
     align-items: flex-start;
     gap: 16px;
     width: 100%;
-    max-width: 760px;
+    max-width: none;
     margin-top: 6px;
     padding: 30px 34px 28px;
     overflow: hidden;
@@ -1167,8 +1167,8 @@ main > ul.meta li::before {
 }
 
 .FieldCard.is-in .RingFill.p-90 { stroke-dashoffset: 32.67; }
+.FieldCard.is-in .RingFill.p-60 { stroke-dashoffset: 130.69; }
 .FieldCard.is-in .RingFill.p-70 { stroke-dashoffset: 98.02; }
-.FieldCard.is-in .RingFill.p-15 { stroke-dashoffset: 277.72; }
 
 .FieldCard:hover .RingFill {
     filter: drop-shadow(0 0 12px rgba(242, 42, 52, 0.5));
@@ -1390,7 +1390,16 @@ main > ul.meta li::before {
     filter: brightness(1.1);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
+    .FieldsGrid > .FieldCard {
+        padding: 22px 16px 20px;
+    }
+    .FieldGauge {
+        width: min(160px, 100%);
+    }
+}
+
+@media (max-width: 700px) {
     .FieldsGrid {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -1407,6 +1416,41 @@ main > ul.meta li::before {
     .LangGrid {
         grid-template-columns: 1fr;
         gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .FieldsGrid > .FieldCard {
+        padding: 18px 16px 16px;
+    }
+    .FieldHead {
+        margin-bottom: 10px;
+    }
+    .FieldKicker {
+        margin-bottom: 0;
+    }
+    .FieldTitle {
+        font-size: 1.45rem;
+        margin-bottom: 10px;
+    }
+    .FieldGauge {
+        width: min(150px, 52vw);
+        margin-bottom: 10px;
+    }
+    .RingValue {
+        font-size: 1.7rem;
+    }
+    .RingLabel {
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
+    }
+    .FieldTags {
+        margin-top: 8px;
+        gap: 6px;
+    }
+    .FieldTags li {
+        padding: 5px 10px;
+        font-size: 0.64rem;
     }
 }
 
@@ -1783,35 +1827,20 @@ main > ul.meta li::before {
 .TimelineSection {
     display: block;
     position: relative;
-    max-width: 860px;
+    max-width: none;
     padding-left: 52px;
-    --tl-progress: 0;
-}
-
-.TimelineSection::before,
-.TimelineSection::after {
-    content: "";
-    position: absolute;
-    border-radius: 999px;
-    pointer-events: none;
 }
 
 .TimelineSection::before {
+    content: "";
+    position: absolute;
     left: 9px;
     top: 6px;
     bottom: 6px;
     width: 1px;
-    background: linear-gradient(180deg, var(--line-strong), var(--line));
-}
-
-.TimelineSection::after {
-    left: 8px;
-    top: 6px;
-    width: 3px;
-    height: calc((100% - 12px) * var(--tl-progress, 0));
-    background: linear-gradient(180deg, var(--accent-bright), var(--accent), var(--accent-deep));
-    box-shadow: 0 0 16px var(--glow);
-    transition: height 0.08s linear;
+    border-radius: 999px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 45%, var(--line-strong)), var(--line));
+    pointer-events: none;
 }
 
 .Timeline {
@@ -1947,16 +1976,29 @@ main > ul.meta li::before {
 }
 
 /* ========== RESPONSIVE ========== */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 32px;
+        align-items: center;
+    }
+
+    .hero-img {
+        justify-self: end;
+        width: min(100%, 360px);
+    }
+}
+
+@media (max-width: 700px) {
     .hero {
         grid-template-columns: 1fr;
-        gap: 54px;
+        gap: 44px;
         padding: 70px 0 78px;
     }
 
     .hero-img {
         justify-self: start;
-        width: min(100%, 280px);
+        width: min(100%, 320px);
     }
 
     .hero::before {
@@ -1964,7 +2006,9 @@ main > ul.meta li::before {
         right: -12%;
         width: 72vw;
     }
+}
 
+@media (max-width: 900px) {
     .HeaderNav {
         gap: 16px;
     }
@@ -2011,12 +2055,13 @@ main > ul.meta li::before {
     }
 
     .HeaderNav {
-        gap: 9px;
+        gap: 14px;
     }
 
     .HeaderText {
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        padding: 8px 0;
     }
 
     .hero {
@@ -2035,8 +2080,9 @@ main > ul.meta li::before {
     .OrbitBadge {
         width: 92px;
         height: 92px;
-        left: -14px;
-        bottom: -22px;
+        right: -12px;
+        bottom: 12px;
+        left: auto;
     }
 
     .Marquee {
